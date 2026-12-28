@@ -1,0 +1,6 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-12-28",
+  "payload": "https://raw.githubusercontent.com/tri290113-crypto/Z-Azure/dist/core.lua",
+  "loader": "https://raw.githubusercontent.com/tri290113-crypto/Z-Azure/main/loader.lua"
+}
