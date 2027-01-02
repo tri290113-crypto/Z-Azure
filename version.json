@@ -1,6 +1,6 @@
 {
-  "version": "1.2.7",
+  "version": "1.2.8",
   "updated_at": "2027-01-02",
-  "payload": "https://raw.githubusercontent.com/tri290113-crypto/Z-Azure/01ede89c4added309dc41b9dfb654253799085cb7cd60c51c359992bf46ed5a8/core.lua",
+  "payload": "https://raw.githubusercontent.com/tri290113-crypto/Z-Azure/bc7e5877afe0d40dabe6ae65566756280cb58f6ed0ab417f7fd37ad6af3b7eaa/core.lua",
   "loader": "https://raw.githubusercontent.com/tri290113-crypto/Z-Azure/main/loader.lua"
 }
