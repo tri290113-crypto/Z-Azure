@@ -12,7 +12,8 @@ local HttpService = game:GetService("HttpService")
 local BASE = "https://raw.githubusercontent.com/tri290113-crypto/Z-Azure/"
 local CACHE_DIR = "Z-Azure"
 local CACHE_FILE = CACHE_DIR .. "/core_cache.lua"
-local stamp = tostring(os.time())
+local CACHE_VER_FILE = CACHE_DIR .. "/core_cache_ver.txt"
+local stamp = tostring(os.time()) .. "_" .. tostring(math.random(1000, 9999))
 
 local verInfo
 local okVer, rawVer = pcall(function()
@@ -27,7 +28,7 @@ if okVer and type(rawVer) == "string" and rawVer ~= "" then
 	end
 end
 
-local version = tostring((verInfo and verInfo.version) or "1.0.0")
+local version = tostring((verInfo and verInfo.version) or "unknown")
 local payloadUrl = (verInfo and type(verInfo.payload) == "string" and verInfo.payload ~= "" and verInfo.payload)
 	or (BASE .. "dist/core.lua")
 local safeVer = version:gsub("[^%w%.%-_]", "")
@@ -35,11 +36,11 @@ local safeVer = version:gsub("[^%w%.%-_]", "")
 getgenv().ZAZURE_VERSION = version
 getgenv().ZAZURE_SOURCE = BASE .. "main/loader.lua"
 
-local rawCore
+local rawCore, fromSource = nil, "network"
 local okCore, body = pcall(function()
 	return game:HttpGet(payloadUrl .. "?v=" .. safeVer .. "&t=" .. stamp)
 end)
-if okCore and type(body) == "string" and #body > 100 then
+if okCore and type(body) == "string" and #body > 1000 and body:find("Z-Azure Runtime Payload", 1, true) then
 	rawCore = body
 	pcall(function()
 		if isfolder and makefolder and writefile then
@@ -47,12 +48,19 @@ if okCore and type(body) == "string" and #body > 100 then
 				makefolder(CACHE_DIR)
 			end
 			writefile(CACHE_FILE, body)
+			writefile(CACHE_VER_FILE, version)
 		end
 	end)
 else
+	fromSource = "cache"
 	pcall(function()
 		if isfile and readfile and isfile(CACHE_FILE) then
 			rawCore = readfile(CACHE_FILE)
+			if isfile(CACHE_VER_FILE) then
+				version = tostring(readfile(CACHE_VER_FILE) or version)
+			else
+				version = "cached-old"
+			end
 		end
 	end)
 end
@@ -65,5 +73,5 @@ local fn, err = loadstring(rawCore)
 if not fn then
 	error("[Z-Azure] Loi bien dich payload v" .. version .. ": " .. tostring(err))
 end
-print("[Z-Azure] Loaded v" .. version)
+print("[Z-Azure] Loaded v" .. version .. " (" .. fromSource .. ")")
 return fn()
